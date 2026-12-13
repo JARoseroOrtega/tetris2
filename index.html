@@ -13,8 +13,17 @@
             --panel-bg: rgba(22, 27, 46, 0.85);
             --panel-border: rgba(99, 102, 241, 0.3);
             --accent-glow: #6366f1;
+            --accent-glow-hover: #818cf8;
             --text-main: #f8fafc;
             --text-dim: #94a3b8;
+            --btn-primary: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --btn-primary-hover: linear-gradient(135deg, #4f46e5, #7c3aed);
+            --btn-danger: #e3342c;
+            --btn-danger-hover: #c92e27;
+            --btn-control: var(--panel-bg);
+            --btn-control-border: var(--panel-border);
+            --btn-control-active: rgba(99, 102, 241, 0.35);
+            --ghost-color: rgba(255, 255, 255, 0.15);
 
             /* Piece Colors */
             --color-i: #00f0f0;
@@ -46,8 +55,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 10px;
+            justify-content: flex-start;
+            padding: 12px;
             overflow-x: hidden;
         }
 
@@ -59,36 +68,48 @@
             text-transform: uppercase;
             background: linear-gradient(135deg, #00f0f0, #a000f0, #f00000);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 12px;
             text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
             text-align: center;
         }
 
-        /* Container Layout */
+        /* Container Layout - Vertical stack for all screen sizes */
         .game-wrapper {
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             gap: 16px;
-            align-items: flex-start;
+            align-items: center;
             justify-content: center;
-            max-width: 900px;
+            max-width: 520px;
             width: 100%;
+        }
+
+        /* Stats Row - Horizontal on desktop, stacked on mobile */
+        .stats-row {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
         }
 
         .side-panel {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            width: 130px;
-            flex-shrink: 0;
+            gap: 8px;
+            flex: 1;
+            min-width: 100px;
+            max-width: 140px;
         }
 
         .panel-box {
             background: var(--panel-bg);
             border: 1px solid var(--panel-border);
             border-radius: 12px;
-            padding: 12px;
+            padding: 10px 12px;
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
             backdrop-filter: blur(8px);
             display: flex;
@@ -99,24 +120,24 @@
 
         .panel-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--text-dim);
             letter-spacing: 1px;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             text-transform: uppercase;
         }
 
         .panel-value {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 700;
             color: var(--text-main);
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
         }
 
         .preview-canvas {
-            width: 80px;
-            height: 80px;
+            width: 70px;
+            height: 70px;
             background: rgba(0, 0, 0, 0.3);
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -139,7 +160,7 @@
             background-color: #060810;
             border-radius: 8px;
             display: block;
-            height: min(65vh, 520px);
+            height: min(60vh, 500px);
             width: auto;
             aspect-ratio: 1 / 2;
         }
@@ -148,14 +169,14 @@
         .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(11, 13, 23, 0.88);
-            backdrop-filter: blur(6px);
+            background: rgba(11, 13, 23, 0.92);
+            backdrop-filter: blur(8px);
             border-radius: 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 16px;
+            gap: 14px;
             z-index: 10;
             padding: 20px;
             text-align: center;
@@ -168,23 +189,31 @@
 
         .overlay h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             color: #fff;
             text-shadow: 0 0 15px var(--accent-glow);
         }
 
         .overlay p {
             color: var(--text-dim);
-            font-size: 1.1rem;
+            font-size: 1rem;
+        }
+
+        .overlay .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 280px;
         }
 
         .btn-main {
             font-family: 'Orbitron', sans-serif;
-            padding: 12px 28px;
+            padding: 14px 28px;
             font-size: 1rem;
             font-weight: 700;
             color: #fff;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: var(--btn-primary);
             border: none;
             border-radius: 30px;
             cursor: pointer;
@@ -197,77 +226,160 @@
         .btn-main:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+            background: var(--btn-primary-hover);
         }
 
         .btn-main:active {
             transform: translateY(1px);
         }
 
-        /* Mobile Controls */
+        .btn-secondary {
+            font-family: 'Orbitron', sans-serif;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--accent-glow);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-danger {
+            font-family: 'Orbitron', sans-serif;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            background: var(--btn-danger);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(227, 52, 44, 0.5);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-danger:hover {
+            background: var(--btn-danger-hover);
+            box-shadow: 0 6px 20px rgba(227, 52, 44, 0.7);
+        }
+
+        .btn-danger:active {
+            transform: scale(0.98);
+        }
+
+        /* Touch Controls - Always visible */
         .touch-controls {
-            display: none;
+            display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
             width: 100%;
             max-width: 420px;
-            margin-top: 14px;
+            margin-top: 8px;
         }
 
         .touch-btn {
-            background: var(--panel-bg);
-            border: 1px solid var(--panel-border);
+            background: var(--btn-control);
+            border: 1px solid var(--btn-control-border);
             color: var(--text-main);
             border-radius: 12px;
-            padding: 14px 0;
-            font-size: 1.3rem;
+            padding: 16px 0;
+            font-size: 1.4rem;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            transition: background 0.15s, transform 0.1s;
+            transition: background 0.1s, transform 0.08s, border-color 0.1s;
             -webkit-tap-highlight-color: transparent;
         }
 
+        .touch-btn:hover {
+            border-color: var(--accent-glow);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
         .touch-btn:active {
-            background: rgba(99, 102, 241, 0.3);
-            transform: scale(0.95);
+            background: var(--btn-control-active);
+            transform: scale(0.94);
         }
 
         .touch-btn.wide {
             grid-column: span 2;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 14px 0;
         }
 
-        .keyboard-info {
-            margin-top: 12px;
+        .touch-btn.nav-btn {
+            grid-column: span 1;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 0;
+        }
+
+        /* Navigation Controls Row */
+        .nav-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+            max-width: 420px;
+            margin-top: 8px;
+        }
+
+        .keyboard-hint {
+            margin-top: 10px;
             color: var(--text-dim);
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             text-align: center;
+            line-height: 1.4;
         }
 
         /* Responsive Breakpoints */
-        @media (max-width: 640px) {
+        @media (max-width: 480px) {
             .game-wrapper {
-                flex-direction: column;
-                align-items: center;
-                gap: 10px;
+                gap: 12px;
+            }
+
+            .stats-row {
+                gap: 8px;
             }
 
             .side-panel {
-                flex-direction: row;
-                width: 100%;
-                max-width: 340px;
-                justify-content: space-between;
+                min-width: 0;
+                max-width: none;
+                flex: 1 1 45%;
             }
 
             .panel-box {
-                padding: 6px 10px;
-                flex: 1;
+                padding: 8px 10px;
             }
 
             .panel-title {
-                font-size: 0.65rem;
-                margin-bottom: 2px;
+                font-size: 0.6rem;
             }
 
             .panel-value {
@@ -275,20 +387,52 @@
             }
 
             .preview-canvas {
-                width: 45px;
-                height: 45px;
+                width: 55px;
+                height: 55px;
             }
 
             #tetris {
-                height: min(50vh, 400px);
+                height: min(55vh, 450px);
+            }
+
+            .overlay h2 {
+                font-size: 1.4rem;
+            }
+
+            .btn-main {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .btn-secondary,
+            .btn-danger {
+                padding: 10px 20px;
+                font-size: 0.8rem;
             }
 
             .touch-controls {
-                display: grid;
+                gap: 6px;
             }
 
-            .keyboard-info {
-                display: none;
+            .touch-btn {
+                padding: 14px 0;
+                font-size: 1.2rem;
+            }
+
+            .touch-btn.wide,
+            .touch-btn.nav-btn {
+                font-size: 0.95rem;
+                padding: 12px 0;
+            }
+
+            .nav-controls {
+                gap: 6px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .keyboard-hint {
+                display: block;
             }
         }
     </style>
@@ -298,63 +442,76 @@
     <h1>TETRIS</h1>
 
     <div class="game-wrapper">
-        <!-- Panel Izquierdo / Superior -->
-        <div class="side-panel">
-            <div class="panel-box">
-                <div class="panel-title">Hold (C)</div>
-                <canvas id="hold-canvas" class="preview-canvas" width="80" height="80"></canvas>
+        <!-- Stats Row: Hold | Score | Highscore | Level | Lines | Next -->
+        <div class="stats-row">
+            <div class="side-panel">
+                <div class="panel-box">
+                    <div class="panel-title">HOLD</div>
+                    <canvas id="hold-canvas" class="preview-canvas" width="70" height="70"></canvas>
+                </div>
+                <div class="panel-box">
+                    <div class="panel-title">PUNTOS</div>
+                    <div id="score" class="panel-value">0</div>
+                </div>
+                <div class="panel-box">
+                    <div class="panel-title">RÉCORD</div>
+                    <div id="highscore" class="panel-value">0</div>
+                </div>
             </div>
-            <div class="panel-box">
-                <div class="panel-title">Puntos</div>
-                <div id="score" class="panel-value">0</div>
+
+            <!-- Tablero Principal -->
+            <div class="board-container">
+                <canvas id="tetris" width="240" height="480"></canvas>
+
+                <!-- Overlay Inicio / Pausa / Game Over -->
+                <div id="overlay" class="overlay hidden">
+                    <h2 id="overlay-title">TETRIS</h2>
+                    <p id="overlay-subtitle">Presiona JUGAR para empezar</p>
+                    <div class="btn-group">
+                        <button id="start-btn" class="btn-main">JUGAR</button>
+                        <button id="restart-btn" class="btn-secondary hidden">REINICIAR</button>
+                        <button id="menu-btn" class="btn-secondary hidden">MENÚ</button>
+                        <button id="exit-btn" class="btn-danger">SALIR</button>
+                    </div>
+                </div>
             </div>
-            <div class="panel-box">
-                <div class="panel-title">Réquord</div>
-                <div id="highscore" class="panel-value">0</div>
+
+            <div class="side-panel">
+                <div class="panel-box">
+                    <div class="panel-title">SIGUIENTE</div>
+                    <canvas id="next-canvas" class="preview-canvas" width="70" height="70"></canvas>
+                </div>
+                <div class="panel-box">
+                    <div class="panel-title">NIVEL</div>
+                    <div id="level" class="panel-value">1</div>
+                </div>
+                <div class="panel-box">
+                    <div class="panel-title">LÍNEAS</div>
+                    <div id="lines" class="panel-value">0</div>
+                </div>
             </div>
         </div>
 
-        <!-- Tablero Principal -->
-        <div class="board-container">
-            <canvas id="tetris" width="240" height="480"></canvas>
-
-            <!-- Overlay Inicio / Game Over -->
-            <div id="overlay" class="overlay">
-                <h2 id="overlay-title">TETRIS</h2>
-                <p id="overlay-subtitle">Presiona JUGAR o Enter</p>
-                <button id="start-btn" class="btn-main">JUGAR</button>
-            </div>
+        <!-- Touch Controls: Movement -->
+        <div class="touch-controls" role="group" aria-label="Controles de movimiento">
+            <button class="touch-btn" id="btn-left" aria-label="Mover izquierda">◀</button>
+            <button class="touch-btn" id="btn-rotate" aria-label="Rotar">↻</button>
+            <button class="touch-btn" id="btn-right" aria-label="Mover derecha">▶</button>
+            <button class="touch-btn nav-btn" id="btn-hold" aria-label="Hold">HOLD</button>
+            <button class="touch-btn wide" id="btn-down" aria-label="Caída suave">▼ SUAVE</button>
+            <button class="touch-btn wide" id="btn-drop" aria-label="Caída rápida">⚡ RÁPIDA</button>
         </div>
 
-        <!-- Panel Derecho / Inferior -->
-        <div class="side-panel">
-            <div class="panel-box">
-                <div class="panel-title">Siguiente</div>
-                <canvas id="next-canvas" class="preview-canvas" width="80" height="80"></canvas>
-            </div>
-            <div class="panel-box">
-                <div class="panel-title">Nivel</div>
-                <div id="level" class="panel-value">1</div>
-            </div>
-            <div class="panel-box">
-                <div class="panel-title">Líneas</div>
-                <div id="lines" class="panel-value">0</div>
-            </div>
+        <!-- Navigation Controls: Pause, Restart, Menu -->
+        <div class="nav-controls" role="group" aria-label="Controles de navegación">
+            <button class="touch-btn nav-btn" id="btn-pause" aria-label="Pausar/Continuar">⏸ PAUSA</button>
+            <button class="touch-btn nav-btn" id="btn-restart" aria-label="Reiniciar partida">⟳ REINICIAR</button>
+            <button class="touch-btn nav-btn" id="btn-menu" aria-label="Volver al menú">☰ MENÚ</button>
         </div>
-    </div>
 
-    <!-- Controles Táctiles para Móvil -->
-    <div class="touch-controls">
-        <button class="touch-btn" id="btn-left">◀</button>
-        <button class="touch-btn" id="btn-rotate">↻</button>
-        <button class="touch-btn" id="btn-right">▶</button>
-        <button class="touch-btn" id="btn-hold">HOLD</button>
-        <button class="touch-btn wide" id="btn-down">▼ Caída Suave</button>
-        <button class="touch-btn wide" id="btn-drop">⚡ Caída Rápida</button>
-    </div>
-
-    <div class="keyboard-info">
-        Controles: ◄ ► Mover | ▲/W Rotar | ▼ Caída Suave | Espacio Caída Rápida | C Retener | P Pausa
+        <div class="keyboard-hint">
+            Teclado: ← → Mover | ↑ Rotar | ↓ Suave | Espacio Rápida | C Hold | P Pausa
+        </div>
     </div>
 
     <script>
@@ -373,6 +530,9 @@
         const overlayTitle = document.getElementById('overlay-title');
         const overlaySubtitle = document.getElementById('overlay-subtitle');
         const startBtn = document.getElementById('start-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const menuBtn = document.getElementById('menu-btn');
+        const exitBtn = document.getElementById('exit-btn');
 
         const COLS = 10;
         const ROWS = 20;
@@ -380,62 +540,13 @@
 
         // Tetriminos y Colores
         const PIECES = {
-            'I': {
-                shape: [
-                    [0, 0, 0, 0],
-                    [1, 1, 1, 1],
-                    [0, 0, 0, 0],
-                    [0, 0, 0, 0]
-                ],
-                color: '#00f0f0'
-            },
-            'J': {
-                shape: [
-                    [1, 0, 0],
-                    [1, 1, 1],
-                    [0, 0, 0]
-                ],
-                color: '#0050f0'
-            },
-            'L': {
-                shape: [
-                    [0, 0, 1],
-                    [1, 1, 1],
-                    [0, 0, 0]
-                ],
-                color: '#f0a000'
-            },
-            'O': {
-                shape: [
-                    [1, 1],
-                    [1, 1]
-                ],
-                color: '#f0f000'
-            },
-            'S': {
-                shape: [
-                    [0, 1, 1],
-                    [1, 1, 0],
-                    [0, 0, 0]
-                ],
-                color: '#00f000'
-            },
-            'T': {
-                shape: [
-                    [0, 1, 0],
-                    [1, 1, 1],
-                    [0, 0, 0]
-                ],
-                color: '#a000f0'
-            },
-            'Z': {
-                shape: [
-                    [1, 1, 0],
-                    [0, 1, 1],
-                    [0, 0, 0]
-                ],
-                color: '#f00000'
-            }
+            'I': { shape: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], color: '#00f0f0' },
+            'J': { shape: [[1,0,0],[1,1,1],[0,0,0]], color: '#0050f0' },
+            'L': { shape: [[0,0,1],[1,1,1],[0,0,0]], color: '#f0a000' },
+            'O': { shape: [[1,1],[1,1]], color: '#f0f000' },
+            'S': { shape: [[0,1,1],[1,1,0],[0,0,0]], color: '#00f000' },
+            'T': { shape: [[0,1,0],[1,1,1],[0,0,0]], color: '#a000f0' },
+            'Z': { shape: [[1,1,0],[0,1,1],[0,0,0]], color: '#f00000' }
         };
 
         const PIECE_NAMES = ['I', 'J', 'L', 'O', 'S', 'T', 'Z'];
@@ -443,7 +554,7 @@
         // Estado del Juego
         let board = createBoard();
         let score = 0;
-        let highscore = localStorage.getItem('tetris_highscore') || 0;
+        let highscore = parseInt(localStorage.getItem('tetris_highscore')) || 0;
         let level = 1;
         let lines = 0;
         let gameOver = false;
@@ -483,7 +594,8 @@
             };
         }
 
-        function resetGame() {
+        // Inicializa el estado pero NO inicia el juego (muestra menú)
+        function initGame() {
             board = createBoard();
             score = 0;
             level = 1;
@@ -491,7 +603,7 @@
             dropInterval = 1000;
             gameOver = false;
             isPaused = false;
-            isRunning = true;
+            isRunning = false;  // ¡Juego detenido hasta que presionen JUGAR!
             bag = [];
             holdPiece = null;
             canHold = true;
@@ -506,10 +618,27 @@
             drawPreview(nextCtx, nextPiece);
             drawPreview(holdCtx, null);
 
-            overlay.classList.add('hidden');
+            // UI del overlay - menú inicial
+            overlayTitle.textContent = 'TETRIS';
+            overlaySubtitle.textContent = 'Presiona JUGAR para empezar';
+            startBtn.textContent = 'JUGAR';
+            startBtn.classList.remove('hidden');
+            restartBtn.classList.add('hidden');
+            menuBtn.classList.add('hidden');
+            overlay.classList.remove('hidden');
 
-            lastTime = performance.now();
+            // Dibujar tablero vacío
+            drawBoard();
             if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        }
+
+        // Inicia realmente el bucle de juego
+        function startGame() {
+            isRunning = true;
+            isPaused = false;
+            gameOver = false;
+            overlay.classList.add('hidden');
+            lastTime = performance.now();
             update();
         }
 
@@ -525,7 +654,6 @@
                 return;
             }
 
-            // Gradiente para darle aspecto 3D / neón suave
             ctxTarget.fillStyle = color;
             ctxTarget.fillRect(px, py, size, size);
 
@@ -600,7 +728,7 @@
             targetCtx.clearRect(0, 0, targetCtx.canvas.width, targetCtx.canvas.height);
             if (!piece) return;
 
-            const size = 16; // bloque más pequeño para vista previa
+            const size = 16;
             const offsetX = (targetCtx.canvas.width - piece.shape[0].length * size) / 2;
             const offsetY = (targetCtx.canvas.height - piece.shape.length * size) / 2;
 
@@ -666,16 +794,14 @@
                 const row = board.splice(r, 1)[0].fill(0);
                 board.unshift(row);
                 linesCleared++;
-                r++; // Repetir la misma fila ya que la superior bajó
+                r++;
             }
 
             if (linesCleared > 0) {
-                // Puntuación estándar Tetris
                 const lineScores = [0, 100, 300, 500, 800];
                 score += (lineScores[linesCleared] || 0) * level;
                 lines += linesCleared;
 
-                // Subir de nivel cada 10 líneas
                 level = Math.floor(lines / 10) + 1;
                 dropInterval = Math.max(100, 1000 - (level - 1) * 80);
 
@@ -693,10 +819,9 @@
 
         function rotate(matrix) {
             const N = matrix.length;
-            const result = matrix.map((row, i) =>
+            return matrix.map((row, i) =>
                 row.map((val, j) => matrix[N - 1 - j][i])
             );
-            return result;
         }
 
         function playerRotate() {
@@ -725,7 +850,7 @@
         function playerDrop() {
             if (!collide(board, currentPiece, 0, 1)) {
                 currentPiece.y++;
-                score += 1; // Caída suave da 1 punto
+                score += 1;
                 scoreEl.textContent = score;
             } else {
                 lockPiece();
@@ -737,7 +862,7 @@
             let dropBonus = 0;
             while (!collide(board, currentPiece, 0, 1)) {
                 currentPiece.y++;
-                dropBonus += 2; // Caída rápida da 2 puntos por celda
+                dropBonus += 2;
             }
             score += dropBonus;
             scoreEl.textContent = score;
@@ -754,15 +879,21 @@
             drawPreview(nextCtx, nextPiece);
             canHold = true;
 
-            // Verificar Game Over
             if (collide(board, currentPiece)) {
                 gameOver = true;
                 isRunning = false;
-                overlayTitle.textContent = '¡GAME OVER!';
-                overlaySubtitle.textContent = `Puntuación: ${score}`;
-                startBtn.textContent = 'REINTENTAR';
-                overlay.classList.remove('hidden');
+                showGameOver();
             }
+        }
+
+        function showGameOver() {
+            overlayTitle.textContent = '¡GAME OVER!';
+            overlaySubtitle.textContent = `Puntuación: ${score}`;
+            startBtn.textContent = 'JUGAR DE NUEVO';
+            startBtn.classList.remove('hidden');
+            restartBtn.classList.remove('hidden');
+            menuBtn.classList.remove('hidden');
+            overlay.classList.remove('hidden');
         }
 
         function playerHold() {
@@ -802,14 +933,34 @@
             isPaused = !isPaused;
             if (isPaused) {
                 overlayTitle.textContent = 'PAUSA';
-                overlaySubtitle.textContent = 'Presiona P para continuar';
+                overlaySubtitle.textContent = 'Presiona CONTINUAR o P';
                 startBtn.textContent = 'CONTINUAR';
+                startBtn.classList.remove('hidden');
+                restartBtn.classList.remove('hidden');
+                menuBtn.classList.remove('hidden');
                 overlay.classList.remove('hidden');
             } else {
                 overlay.classList.add('hidden');
                 lastTime = performance.now();
                 update();
             }
+        }
+
+        function goToMenu() {
+            isRunning = false;
+            isPaused = false;
+            gameOver = false;
+            cancelAnimationFrame(animationFrameId);
+            initGame();
+        }
+
+        function restartGame() {
+            isRunning = false;
+            isPaused = false;
+            gameOver = false;
+            cancelAnimationFrame(animationFrameId);
+            initGame();
+            startGame();
         }
 
         function update(time = 0) {
@@ -829,88 +980,105 @@
             }
 
             drawBoard();
-            drawPiece(getGhostPosition(), true); // Dibuja pieza fantasma
-            drawPiece(currentPiece);             // Dibuja pieza activa
+            drawPiece(getGhostPosition(), true);
+            drawPiece(currentPiece);
 
             animationFrameId = requestAnimationFrame(update);
         }
 
-        // Eventos de Teclado
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {
-                if (!isRunning || gameOver) {
-                    resetGame();
+        // Render inicial - mostrar menú de inicio
+        initGame();
+
+        // --- Helpers para botones táctiles ---
+        function handleTouchAction(action) {
+            if (!isRunning || isPaused || gameOver) return;
+            action();
+            // Redibujar inmediato para feedback visual
+            drawBoard();
+            drawPiece(getGhostPosition(), true);
+            drawPiece(currentPiece);
+        }
+
+        // --- Eventos Táctiles: Movimiento ---
+        document.getElementById('btn-left').addEventListener('click', () => handleTouchAction(() => playerMove(-1)));
+        document.getElementById('btn-right').addEventListener('click', () => handleTouchAction(() => playerMove(1)));
+        document.getElementById('btn-rotate').addEventListener('click', () => handleTouchAction(() => playerRotate()));
+        document.getElementById('btn-down').addEventListener('click', () => handleTouchAction(() => playerDrop()));
+        document.getElementById('btn-drop').addEventListener('click', () => handleTouchAction(() => playerHardDrop()));
+        document.getElementById('btn-hold').addEventListener('click', () => handleTouchAction(() => playerHold()));
+
+        // --- Eventos Táctiles: Navegación ---
+        document.getElementById('btn-pause').addEventListener('click', () => {
+            if (isRunning && !gameOver) togglePause();
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            restartGame();
+        });
+
+        document.getElementById('btn-menu').addEventListener('click', () => {
+            goToMenu();
+        });
+
+        // --- Botones del Overlay ---
+        startBtn.addEventListener('click', () => {
+            if (isPaused) {
+                togglePause();
+            } else if (gameOver) {
+                restartGame();
+            } else if (!isRunning) {
+                startGame();  // Iniciar desde menú inicial
+            }
+        });
+
+        restartBtn.addEventListener('click', () => {
+            restartGame();
+        });
+
+        menuBtn.addEventListener('click', () => {
+            goToMenu();
+        });
+
+        exitBtn.addEventListener('click', () => {
+            isRunning = false;
+            isPaused = false;
+            gameOver = false;
+            overlay.classList.add('hidden');
+            cancelAnimationFrame(animationFrameId);
+            window.close();
+        });
+
+        // --- Soporte Teclado (opcional, se mantiene) ---
+        document.addEventListener('keydown', (e) => {
+            if (!isRunning || gameOver) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    if (gameOver || !isRunning) restartGame();
                 }
                 return;
             }
-
-            if (!isRunning || isPaused || gameOver) {
-                if (e.key.toLowerCase() === 'p') togglePause();
+            if (isPaused) {
+                if (e.key === 'p' || e.key === 'P') togglePause();
                 return;
             }
 
             switch (e.key) {
-                case 'ArrowLeft':
-                case 'a':
-                case 'A':
-                    playerMove(-1);
-                    break;
-                case 'ArrowRight':
-                case 'd':
-                case 'D':
-                    playerMove(1);
-                    break;
-                case 'ArrowDown':
-                case 's':
-                case 'S':
-                    playerDrop();
-                    break;
-                case 'ArrowUp':
-                case 'w':
-                case 'W':
-                    playerRotate();
-                    break;
-                case ' ':
-                    e.preventDefault();
-                    playerHardDrop();
-                    break;
-                case 'c':
-                case 'C':
-                case 'Shift':
-                    playerHold();
-                    break;
-                case 'p':
-                case 'P':
-                    togglePause();
-                    break;
+                case 'ArrowLeft': playerMove(-1); break;
+                case 'ArrowRight': playerMove(1); break;
+                case 'ArrowUp': playerRotate(); break;
+                case 'ArrowDown': playerDrop(); break;
+                case ' ': e.preventDefault(); playerHardDrop(); break;
+                case 'c': case 'C': playerHold(); break;
+                case 'p': case 'P': togglePause(); break;
             }
-
-            // Re-renderizado inmediato al presionar tecla para fluidez
-            if (isRunning && !isPaused) {
-                drawBoard();
-                drawPiece(getGhostPosition(), true);
-                drawPiece(currentPiece);
-            }
+            drawBoard();
+            drawPiece(getGhostPosition(), true);
+            drawPiece(currentPiece);
         });
 
-        // Eventos Táctiles Móvil
-        document.getElementById('btn-left').addEventListener('click', () => { if (isRunning && !isPaused) { playerMove(-1); drawBoard(); drawPiece(getGhostPosition(), true); drawPiece(currentPiece); } });
-        document.getElementById('btn-right').addEventListener('click', () => { if (isRunning && !isPaused) { playerMove(1); drawBoard(); drawPiece(getGhostPosition(), true); drawPiece(currentPiece); } });
-        document.getElementById('btn-rotate').addEventListener('click', () => { if (isRunning && !isPaused) { playerRotate(); drawBoard(); drawPiece(getGhostPosition(), true); drawPiece(currentPiece); } });
-        document.getElementById('btn-down').addEventListener('click', () => { if (isRunning && !isPaused) { playerDrop(); } });
-        document.getElementById('btn-drop').addEventListener('click', () => { if (isRunning && !isPaused) { playerHardDrop(); } });
-        document.getElementById('btn-hold').addEventListener('click', () => { if (isRunning && !isPaused) { playerHold(); drawBoard(); drawPiece(getGhostPosition(), true); drawPiece(currentPiece); } });
-
-        startBtn.addEventListener('click', () => {
-            if (isPaused) {
-                togglePause();
-            } else {
-                resetGame();
-            }
+        // Prevenir scroll en móviles al tocar los botones
+        document.querySelectorAll('.touch-btn, .nav-btn').forEach(btn => {
+            btn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
         });
-
-        // Dibujo inicial del tablero
-        drawBoard();
     </script>
 </body>
 </html>
