@@ -1004,47 +1004,63 @@
             drawPiece(currentPiece);
         }
 
+        // --- Helper para agregar eventos tanto click como touchstart ---
+        function addTouchClickListener(id, handler) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            // Usar pointerdown para respuesta inmediata en móvil y escritorio
+            el.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                handler();
+            }, { passive: false });
+            // Fallback click para accesibilidad / teclado
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                handler();
+            });
+        }
+
         // --- Eventos Táctiles: Movimiento ---
-        document.getElementById('btn-left').addEventListener('click', () => handleTouchAction(() => playerMove(-1)));
-        document.getElementById('btn-right').addEventListener('click', () => handleTouchAction(() => playerMove(1)));
-        document.getElementById('btn-rotate').addEventListener('click', () => handleTouchAction(() => playerRotate()));
-        document.getElementById('btn-down').addEventListener('click', () => handleTouchAction(() => playerDrop()));
-        document.getElementById('btn-drop').addEventListener('click', () => handleTouchAction(() => playerHardDrop()));
-        document.getElementById('btn-hold').addEventListener('click', () => handleTouchAction(() => playerHold()));
+        addTouchClickListener('btn-left', () => handleTouchAction(() => playerMove(-1)));
+        addTouchClickListener('btn-right', () => handleTouchAction(() => playerMove(1)));
+        addTouchClickListener('btn-rotate', () => handleTouchAction(() => playerRotate()));
+        addTouchClickListener('btn-down', () => handleTouchAction(() => playerDrop()));
+        addTouchClickListener('btn-drop', () => handleTouchAction(() => playerHardDrop()));
+        addTouchClickListener('btn-hold', () => handleTouchAction(() => playerHold()));
 
         // --- Eventos Táctiles: Navegación ---
-        document.getElementById('btn-pause').addEventListener('click', () => {
+        addTouchClickListener('btn-pause', () => {
             if (isRunning && !gameOver) togglePause();
         });
 
-        document.getElementById('btn-restart').addEventListener('click', () => {
+        addTouchClickListener('btn-restart', () => {
             restartGame();
         });
 
-        document.getElementById('btn-menu').addEventListener('click', () => {
+        addTouchClickListener('btn-menu', () => {
             goToMenu();
         });
 
         // --- Botones del Overlay ---
-        startBtn.addEventListener('click', () => {
+        addTouchClickListener('start-btn', () => {
             if (isPaused) {
                 togglePause();
             } else if (gameOver) {
                 restartGame();
             } else if (!isRunning) {
-                startGame();  // Iniciar desde menú inicial
+                startGame();
             }
         });
 
-        restartBtn.addEventListener('click', () => {
+        addTouchClickListener('restart-btn', () => {
             restartGame();
         });
 
-        menuBtn.addEventListener('click', () => {
+        addTouchClickListener('menu-btn', () => {
             goToMenu();
         });
 
-        exitBtn.addEventListener('click', () => {
+        addTouchClickListener('exit-btn', () => {
             isRunning = false;
             isPaused = false;
             gameOver = false;
@@ -1078,11 +1094,6 @@
             drawBoard();
             drawPiece(getGhostPosition(), true);
             drawPiece(currentPiece);
-        });
-
-        // Prevenir scroll en móviles al tocar los botones
-        document.querySelectorAll('.touch-btn, .nav-btn').forEach(btn => {
-            btn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
         });
     </script>
 </body>
