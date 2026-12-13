@@ -581,7 +581,12 @@
         // Bolsa de 7 piezas aleatoria (7-Bag System)
         function getNextPieceFromBag() {
             if (bag.length === 0) {
-                bag = [...PIECE_NAMES].sort(() => Math.random() - 0.5);
+                bag = [...PIECE_NAMES];
+                // Fisher-Yates shuffle para permutación uniforme
+                for (let i = bag.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [bag[i], bag[j]] = [bag[j], bag[i]];
+                }
             }
             const name = bag.pop();
             const piece = PIECES[name];
@@ -639,7 +644,7 @@
             gameOver = false;
             overlay.classList.add('hidden');
             lastTime = performance.now();
-            update();
+            update(performance.now());
         }
 
         function drawBlock(ctxTarget, x, y, color, isGhost = false) {
@@ -942,7 +947,7 @@
             } else {
                 overlay.classList.add('hidden');
                 lastTime = performance.now();
-                update();
+                update(performance.now());
             }
         }
 
